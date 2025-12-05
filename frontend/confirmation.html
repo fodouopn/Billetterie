@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation - Billetterie</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Confirmation de votre inscription</h1>
+        </header>
+
+        <main>
+            <div id="loading" class="loading">
+                <p>Vérification de votre paiement...</p>
+            </div>
+
+            <div id="success-message" class="success-message" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h2>Paiement confirmé !</h2>
+                <p>Votre billet vous a été envoyé par email.</p>
+                
+                <div id="ticket-info" class="ticket-info">
+                    <h3>Détails de votre billet</h3>
+                    <div class="info-row">
+                        <span class="label">Identifiant unique:</span>
+                        <span id="unique-id" class="value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Nom:</span>
+                        <span id="ticket-name" class="value"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Type:</span>
+                        <span id="ticket-type" class="value"></span>
+                    </div>
+                </div>
+
+                <div id="qr-code-container" class="qr-code-container">
+                    <h3>Votre QR code</h3>
+                    <img id="qr-code-img" src="" alt="QR Code">
+                    <p class="qr-hint">Présentez ce QR code à l'entrée</p>
+                </div>
+
+                <a href="/" class="btn btn-secondary">Retour à l'accueil</a>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;">
+                <h2>Erreur</h2>
+                <p id="error-text"></p>
+                <a href="/" class="btn btn-primary">Réessayer</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="static/js/confirmation.js"></script>
+</body>
+</html>
+

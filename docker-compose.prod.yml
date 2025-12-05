@@ -1,0 +1,50 @@
+version: '3.8'
+
+# Configuration pour la production
+# Utilisez: docker-compose -f docker-compose.prod.yml up -d
+
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"  # Écoute uniquement sur localhost (Nginx devant)
+    environment:
+      - DATABASE_URL=postgresql://billeterie:${DB_PASSWORD:-change-me}@db:5432/billeterie
+      - SECRET_KEY=${SECRET_KEY}
+      - STRIPE_PUBLIC_KEY=${STRIPE_PUBLIC_KEY}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - MAIL_SERVER=${MAIL_SERVER:-smtp.gmail.com}
+      - MAIL_PORT=${MAIL_PORT:-587}
+      - MAIL_USE_TLS=${MAIL_USE_TLS:-true}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - MAIL_FROM=${MAIL_FROM}
+      - APP_NAME=${APP_NAME:-Billetterie}
+      - APP_URL=${APP_URL}
+    depends_on:
+      - db
+    restart: unless-stopped
+    # Pas de volumes en production (code dans l'image)
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/ticket-types"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=billeterie
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-change-me}
+      - POSTGRES_DB=billeterie
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    # Ne pas exposer le port en production (sécurité)
+    # ports:
+    #   - "5432:5432"
+
+volumes:
+  postgres_data:
+

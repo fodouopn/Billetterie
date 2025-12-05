@@ -1,0 +1,45 @@
+services:
+  # Service web (application Flask + Nginx)
+  - type: web
+    name: billeterie
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    plan: starter  # ou standard, pro selon vos besoins
+    envVars:
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: billeterie-db
+          property: connectionString
+      - key: STRIPE_PUBLIC_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: MAIL_SERVER
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USE_TLS
+        value: "true"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: APP_NAME
+        value: Billetterie
+      - key: APP_URL
+        sync: false  # À définir dans l'interface Render avec votre URL
+
+  # Base de données PostgreSQL
+  - type: pspg
+    name: billeterie-db
+    plan: starter  # ou standard selon vos besoins
+    databaseName: billeterie
+    user: billeterie
+

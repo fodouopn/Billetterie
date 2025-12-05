@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - Billetterie</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container admin-container">
+        <header>
+            <h1>Administration - Billetterie</h1>
+            <nav>
+                <a href="/">Accueil</a>
+                <a href="/validation.html">Validation</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="stats-section">
+                <h2>Statistiques</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">Total billets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-paid">0</div>
+                        <div class="stat-label">Payés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-used">0</div>
+                        <div class="stat-label">Utilisés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-revenue">0 €</div>
+                        <div class="stat-label">Revenus</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="filters-section">
+                <h2>Filtres</h2>
+                <div class="filters">
+                    <input type="text" id="search-input" placeholder="Rechercher (nom, email, ID...)">
+                    <select id="status-filter">
+                        <option value="">Tous les statuts</option>
+                        <option value="pending">En attente</option>
+                        <option value="paid">Payé</option>
+                        <option value="used">Utilisé</option>
+                        <option value="cancelled">Annulé</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="loadTickets()">Rechercher</button>
+                    <button class="btn btn-secondary" onclick="exportTickets()">Exporter CSV</button>
+                </div>
+            </section>
+
+            <section class="tickets-section">
+                <h2>Liste des billets</h2>
+                <div id="tickets-table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Quantité</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tickets-tbody">
+                            <tr>
+                                <td colspan="9" class="loading">Chargement...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="static/js/admin.js"></script>
+</body>
+</html>
+

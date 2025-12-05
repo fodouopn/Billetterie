@@ -1,0 +1,124 @@
+🔵 **CAHIER DES CHARGES – SYSTÈME DE BILLETTERIE EN LIGNE**
+
+## **1. Objet du projet**
+
+Mettre en place un système complet de billetterie en ligne permettant aux participants d’un événement d’acheter un billet, de le recevoir automatiquement après paiement, et de le présenter à l’entrée sous forme de QR code ou identifiant unique, avec un contrôle rapide le jour J.
+
+---
+
+## **2. Objectifs généraux**
+
+* Automatiser la procédure d’inscription et de paiement.
+* Générer des billets sécurisés avec QR code ou identifiant unique.
+* Envoyer automatiquement les billets par email.
+* Enregistrer toutes les données nécessaires pour assurer un suivi fiable.
+* Permettre un contrôle simple, rapide et sécurisé à l’entrée de l’évènement.
+
+---
+
+## **3. Fonctionnalités attendues**
+
+### **3.1 Formulaire d’inscription**
+
+Le système doit proposer une page permettant au participant de saisir :
+
+* Nom
+* Prénom
+* Email
+* Type de billet (ex. : Membre / Non membre)
+* Quantité éventuelle (optionnelle)
+
+### **3.2 Paiement en ligne**
+
+* Intégration d’un module de paiement sécurisé (CB).
+* Redirection après paiement réussi ou échoué.
+* Gestion automatique du statut du paiement (réussi / annulé).
+
+### **3.3 Confirmation après paiement**
+
+Lorsque le paiement est validé :
+
+* Génération d’un **identifiant unique** (UUID) pour chaque billet.
+* Génération d’un **QR code** lié au billet.
+* Option : génération d’un **PDF** contenant : nom, prénom, type de billet, QR code, identifiant unique, date d’achat.
+
+### **3.4 Envoi automatique du billet**
+
+Le participant doit recevoir un email contenant :
+
+* Message de confirmation.
+* Le billet attaché ou un lien de téléchargement.
+* Les informations essentielles (nom, type de billet, ID, QR code).
+
+### **3.5 Enregistrement des inscriptions**
+
+Les données suivantes doivent être enregistrées :
+
+* Nom
+* Prénom
+* Email
+* Type de billet
+* Montant payé
+* Date et heure d’achat
+* Identifiant unique du billet
+* Lien du QR code ou PDF
+* Statut (payé, annulé)
+
+### **3.6 Interface d’administration**
+
+L’organisateur doit disposer d’un accès pour :
+
+* Visualiser la liste des inscrits.
+* Chercher un participant par nom, email, identifiant.
+* Vérifier le statut du paiement.
+* Exporter la liste (CSV/Excel).
+
+### **3.7 Contrôle des billets le jour de l’évènement**
+
+Un mécanisme simple doit permettre de vérifier les billets :
+
+* Lecture du QR code depuis un smartphone.
+* Accès à une page de validation affichant :
+
+  * « Billet valide »
+  * « Billet déjà utilisé »
+  * « Billet invalide »
+* Mise à jour immédiate du statut : **utilisé** si validé à l’entrée.
+
+---
+
+## **4. Contraintes techniques**
+
+* Le système doit être accessible 24h/24.
+* Le traitement des paiements doit respecter les normes de sécurité du prestataire choisi.
+* Les données doivent être stockées de manière sécurisée.
+* Le système doit accepter un trafic important en période d’inscription.
+
+---
+
+## **5. Ergonomie et design**
+
+* Interface simple, intuitive et responsive.
+* Formulaire rapide à remplir.
+* Emails clairs, professionnels et automatisés.
+
+---
+
+## **6. Maintenance et évolution**
+
+* Possibilité d'ajouter de nouveaux types de billets.
+* Possibilité d'envoyer des relances automatiques.
+* Possibilité d'ajouter des codes promo ou réductions.
+* Historique complet des ventes et validations.
+
+---
+
+## **7. Livrables attendus**
+
+* Page d'inscription fonctionnelle.
+* Module de paiement opérationnel.
+* Système de génération des billets (QR + PDF).
+* Système d’envoi email automatisé.
+* Base de données des inscriptions.
+* Interface d'administration.
+* Interface de vérification des billets.

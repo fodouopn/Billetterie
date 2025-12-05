@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation des billets</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container validation-container">
+        <header>
+            <h1>Validation des billets</h1>
+            <nav>
+                <a href="/">Accueil</a>
+                <a href="/admin.html">Administration</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="validation-interface">
+                <div class="scanner-section">
+                    <h2>Scanner un QR code</h2>
+                    <div id="scanner-container">
+                        <video id="video" style="display: none;"></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                        <button id="start-scanner" class="btn btn-primary">Démarrer le scanner</button>
+                    </div>
+                </div>
+
+                <div class="manual-entry-section">
+                    <h2>Ou saisir l'identifiant manuellement</h2>
+                    <div class="manual-form">
+                        <input type="text" id="manual-id" placeholder="Identifiant unique du billet">
+                        <button onclick="validateManual()" class="btn btn-primary">Valider</button>
+                    </div>
+                </div>
+
+                <div id="validation-result" class="validation-result" style="display: none;">
+                    <div id="result-icon" class="result-icon"></div>
+                    <h2 id="result-title"></h2>
+                    <p id="result-message"></p>
+                    <div id="result-details" class="result-details"></div>
+                    <button onclick="resetValidation()" class="btn btn-secondary">Nouvelle validation</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Note: Pour un scanner QR code complet, il faudrait intégrer une librairie comme jsQR ou QuaggaJS -->
+    <!-- Pour l'instant, on se concentre sur la validation manuelle -->
+    <script src="static/js/validation.js"></script>
+</body>
+</html>
+

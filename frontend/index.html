@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billetterie en ligne</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="app-name">Billetterie</h1>
+            <p class="subtitle">Réservez votre place pour l'événement</p>
+        </header>
+
+        <main>
+            <div id="alert" class="alert" style="display: none;"></div>
+
+            <form id="registration-form" class="registration-form">
+                <div class="form-group">
+                    <label for="first_name">Prénom *</label>
+                    <input type="text" id="first_name" name="first_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="last_name">Nom *</label>
+                    <input type="text" id="last_name" name="last_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ticket_type">Type de billet *</label>
+                    <select id="ticket_type" name="ticket_type" required>
+                        <option value="">Sélectionnez un type...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantité</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+
+                <div id="price-display" class="price-display" style="display: none;">
+                    <strong>Total: <span id="total-price">0</span> €</strong>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    Continuer vers le paiement
+                </button>
+            </form>
+
+            <div id="loading" class="loading" style="display: none;">
+                <p>Traitement en cours...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Paiement sécurisé par Stripe</p>
+        </footer>
+    </div>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html>
+
